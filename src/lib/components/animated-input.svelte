@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import NumberFlow from '@number-flow/svelte';
   import clsx from 'clsx/lite';
   import { selectAll } from '$lib/utils';
@@ -14,6 +15,12 @@
   const defaultValue = value;
 
   let input: HTMLInputElement;
+
+  // NumberFlow's custom element changes the prerendered DOM before hydration.
+  let mounted = $state(false);
+  onMount(() => {
+    mounted = true;
+  });
 
   let isFocused = $state(false);
   // Hide the caret during transitions so you can't see it shifting around:
@@ -75,16 +82,20 @@
       onfocus={handleFocus}
       onblur={handleBlur}
     />
-    <NumberFlow
-      {value}
-      locales="en-US"
-      format={{ useGrouping: false }}
-      aria-hidden="true"
-      animated={!isFocused}
-      on:animationsstart={() => (showCaret = false)}
-      on:animationsfinish={() => (showCaret = true)}
-      class="pointer-events-none w-full"
-      willChange
-    />
+    {#if mounted}
+      <NumberFlow
+        {value}
+        locales="en-US"
+        format={{ useGrouping: false }}
+        aria-hidden="true"
+        animated={!isFocused}
+        on:animationsstart={() => (showCaret = false)}
+        on:animationsfinish={() => (showCaret = true)}
+        class="pointer-events-none w-full"
+        willChange
+      />
+    {:else}
+      <span aria-hidden="true" class="pointer-events-none">{value}</span>
+    {/if}
   </div>
 </div>

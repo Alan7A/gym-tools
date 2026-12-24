@@ -24,6 +24,7 @@
 		"@sveltejs/vite-plugin-svelte": "^5.0.0",
 		"@tailwindcss/vite": "^4.0.0",
 		"@vite-pwa/assets-generator": "^1.0.0",
+		"@vite-pwa/sveltekit": "1.0.0",
 		"bits-ui": "^2.5.0",
 		"clsx": "^2.1.1",
 		"eslint": "^9.18.0",

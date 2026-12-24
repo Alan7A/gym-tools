@@ -3,8 +3,15 @@
   import Nav from '$lib/components/nav.svelte';
   import { ModeWatcher } from 'mode-watcher';
   import Header from '$lib/components/header.svelte';
+  import { onMount } from 'svelte';
 
   let { children } = $props();
+
+  onMount(() => {
+    if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(console.error);
+    }
+  });
 </script>
 
 <svelte:head>
